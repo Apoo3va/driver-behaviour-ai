@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+*.ipynb
+
+# Large data files — DO NOT exclude model.pkl (needed for Render)
+Driver_Behavior_Realistic.csv
+
+# Local runner
+run.sh
+
+# Snapshots / temp
+driver_snapshots/
+*.png
+*.jpg
+
+# macOS
+.DS_Store
+
+# Report (not needed for deployment)
+Report Format/
+Report Format.zip

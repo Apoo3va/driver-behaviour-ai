@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Driver Behaviour Predictor</title>
+  <meta name="description" content="AI-powered real-time driver behaviour classification — Safe, Aggressive, Distracted."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- ── Header ───────────────────────────────────────────────────── -->
+  <header class="header glass-card">
+    <div class="header-left">
+      <div class="logo-icon">🚗</div>
+      <div>
+        <h1 class="header-title">Driver Behaviour AI</h1>
+        <p class="header-sub">Real-time behaviour prediction using machine learning</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="model-badge glass-mini" id="model-badge">
+        <span class="badge-dot"></span>
+        <span id="badge-model-type">Loading model…</span>
+      </div>
+      <div class="metric-pill glass-mini" title="Test accuracy">
+        <span class="metric-icon">🎯</span>
+        <span id="badge-accuracy">—</span>
+      </div>
+      <div class="metric-pill glass-mini" title="Weighted F1-Score">
+        <span class="metric-icon">📊</span>
+        <span id="badge-f1">—</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main layout ──────────────────────────────────────────────── -->
+  <main class="main-grid">
+
+    <!-- Left panel: Feature inputs -->
+    <section class="panel glass-card" id="input-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <span class="title-icon">⚙️</span> Input Features
+        </h2>
+        <div class="panel-actions">
+          <button class="btn-ghost" id="btn-reset" title="Reset to defaults">↺ Reset</button>
+          <button class="btn-ghost" id="btn-random" title="Generate random values">🎲 Random</button>
+        </div>
+      </div>
+
+      <div class="scenario-strip">
+        <span class="scenario-label">Quick scenarios:</span>
+        <button class="scenario-btn" data-scenario="safe">🟢 Safe Driver</button>
+        <button class="scenario-btn" data-scenario="aggressive">🔴 Aggressive</button>
+        <button class="scenario-btn" data-scenario="distracted">🟡 Distracted</button>
+      </div>
+
+      <form id="predict-form" novalidate>
+        <div class="features-grid" id="features-grid">
+          <!-- Sliders injected by JS -->
+        </div>
+
+        <button type="submit" class="btn-predict" id="btn-predict">
+          <span class="btn-text">Analyse Behaviour</span>
+          <span class="btn-arrow">→</span>
+          <div class="btn-spinner" id="btn-spinner"></div>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right panel: Result + probability -->
+    <section class="panel right-panels">
+
+      <!-- Result card -->
+      <div class="result-card glass-card" id="result-card">
+        <div class="result-placeholder" id="result-placeholder">
+          <div class="placeholder-icon">🔍</div>
+          <p>Enter feature values and click<br/><strong>Analyse Behaviour</strong> to get a prediction.</p>
+        </div>
+
+        <div class="result-content" id="result-content" hidden>
+          <div class="result-header">
+            <div class="result-icon-wrap" id="result-icon-wrap">
+              <span class="result-icon" id="result-icon">🟢</span>
+            </div>
+            <div>
+              <div class="result-label-small">Predicted Behaviour</div>
+              <div class="result-label" id="result-label">Safe</div>
+            </div>
+          </div>
+
+          <div class="confidence-section">
+            <div class="confidence-header">
+              <span>Confidence</span>
+              <span class="confidence-value" id="confidence-value">—</span>
+            </div>
+            <div class="confidence-bar-track">
+              <div class="confidence-bar-fill" id="confidence-bar"></div>
+            </div>
+          </div>
+
+          <div class="result-meta glass-mini" id="result-meta">
+            <div class="meta-row">
+              <span class="meta-key">Risk Level</span>
+              <span class="meta-val" id="meta-risk">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Status</span>
+              <span class="meta-val" id="meta-desc">—</span>
+            </div>
+          </div>
+
+          <div class="advice-box" id="advice-box">
+            <span class="advice-icon">💡</span>
+            <span id="advice-text">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Probability bars -->
+      <div class="prob-card glass-card" id="prob-card">
+        <h3 class="panel-title">
+          <span class="title-icon">📊</span> Class Probabilities
+        </h3>
+        <div class="prob-bars" id="prob-bars">
+          <div class="prob-placeholder">Run a prediction to see probabilities.</div>
+        </div>
+      </div>
+
+      <!-- Feature summary radar / table -->
+      <div class="summary-card glass-card" id="summary-card">
+        <h3 class="panel-title">
+          <span class="title-icon">📋</span> Input Summary
+        </h3>
+        <div class="summary-grid" id="summary-grid">
+          <p class="prob-placeholder">Values will appear here.</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Feature meta injected from Flask -->
+  <script id="feature-meta-json" type="application/json">
+    {{ feature_meta | tojson }}
+  </script>
+  <script id="feature-order-json" type="application/json">
+    {{ feature_order | tojson }}
+  </script>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
