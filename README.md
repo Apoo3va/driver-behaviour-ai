@@ -85,7 +85,7 @@ pip install pandas numpy matplotlib seaborn scikit-learn
 ## 📁 Project Structure
 
 ```
-driver-behaviour-ai/
+driving-behaviour-classification/
 ├── Driver_Behavior_Fixed.ipynb     # Full EDA + model training + comparison notebook
 ├── Driver_Behavior_Realistic.csv    # Telemetry dataset
 └── README.md
@@ -95,9 +95,13 @@ driver-behaviour-ai/
 
 Contributions are welcome! Feel free to open an issue or submit a pull request.
 
+## 👤 Author
+
+**Apoorva Yadav**
+
 ## 📄 License
 
-No license currently specified. Consider adding one (e.g. MIT) to clarify usage rights.
+This project is licensed under the [MIT License](LICENSE) — feel free to use, modify, and distribute with attribution.
 
 ## 📬 Contact
 
