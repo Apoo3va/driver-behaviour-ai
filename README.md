@@ -1,10 +1,10 @@
-# Driver Behaviour Machine Learning Based Model 🚗
+# Driving Behaviour Classification Model 🚗
 
 A supervised machine learning project that classifies driver behavior — **Safe**, **Distracted**, or **Aggressive** — using telemetry-style driving data such as speed, braking, steering, and reaction time.
 
 ## 📋 Overview
 
-This Driver Behaviour Machine Learning Based Model trains and compares multiple classification models on a driving telemetry dataset to predict a driver's behavior category from sensor-like inputs. The project covers the full ML workflow: exploratory data analysis, preprocessing, baseline model comparison, cross-validation, hyperparameter tuning, and feature importance analysis.
+This Driving Behaviour Machine Learning Based Model trains and compares multiple classification models on a driving telemetry dataset to predict a driver's behavior category from sensor-like inputs. The project covers the full ML workflow: exploratory data analysis, preprocessing, baseline model comparison, cross-validation, hyperparameter tuning, and feature importance analysis.
 
 ## 📂 Dataset
 
