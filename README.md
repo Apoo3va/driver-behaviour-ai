@@ -52,17 +52,6 @@ This Driving Behaviour Machine Learning Based Model trains and compares multiple
 7. **Learning rate analysis** — tested Gradient Boosting across multiple learning rates (0.5 → 0.01) to study the stability/generalization tradeoff.
 8. **Final comparison** — benchmarked baseline vs. tuned models side-by-side.
 
-## 🏆 Results
-
-| Model | Accuracy | Precision | Recall | F1-Score |
-|---|---|---|---|---|
-| **KNN (Baseline)** | **0.9509** | **0.9509** | **0.9509** | **0.9509** |
-| Gradient Boosting (Tuned) | 0.9509 | 0.9509 | 0.9509 | 0.9509 |
-| KNN (Tuned) | 0.9507 | 0.9507 | 0.9507 | 0.9507 |
-| Neural Network (MLP) | 0.9493 | 0.9493 | 0.9493 | 0.9493 |
-
-**Best model: KNN (Baseline)** — ~95.1% accuracy/F1, essentially tied with tuned Gradient Boosting, showing the default KNN already performs near-optimally on this dataset without additional tuning overhead.
-
 ## 🚀 Getting Started
 
 ### Prerequisites
